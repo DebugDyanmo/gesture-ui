@@ -16,10 +16,19 @@ python -m http.server 8000
 ```
 Open http://localhost:8000 in Chrome and allow camera access.
 
+## Browser support
+- Chrome (recommended): the browser this project is developed and tested in
+- Other Chromium-based browsers such as Edge should work but are untested
+- Firefox and Safari are untested
+- Requires a webcam and camera permission. Browsers only allow camera access on `localhost` or HTTPS, so open the page through a local server rather than as a `file://` URL.
+
 ## Privacy
 All tracking runs in your browser. The camera feed is never uploaded or stored.
 
 ## Roadmap
 - Smoothing to reduce jitter
 - Two-hand zoom
-- Swipe gestures
+- Swipe gestures (planned, not yet implemented)
+
+## License
+Released under the [MIT License](LICENSE).
