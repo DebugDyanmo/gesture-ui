@@ -1,0 +1,24 @@
+{
+  "name": "gesture-ui",
+  "version": "1.0.0",
+  "description": "Control floating holographic panels with hand gestures using your webcam. Built with plain HTML, CSS, JavaScript and [MediaPipe Hands](https://developers.google.com/mediapipe).",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DebugDyanmo/gesture-ui.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/DebugDyanmo/gesture-ui/issues"
+  },
+  "homepage": "https://github.com/DebugDyanmo/gesture-ui#readme",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

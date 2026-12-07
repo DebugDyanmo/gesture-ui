@@ -1,37 +1,65 @@
-const video = document.getElementById('video');
-const canvas = document.getElementById('overlay');
+/** @type {HTMLVideoElement | null} */
+const video = /** @type {HTMLVideoElement} */ (document.getElementById('video'));
+
+/** @type {HTMLCanvasElement | null} */
+const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('overlay'));
+
+if (!video || !canvas) {
+  throw new Error('Required video or canvas element not found');
+}
+
 const ctx = canvas.getContext('2d');
 
-function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+if (!ctx) {
+  throw new Error('Unable to initialize canvas context');
+}
+const context = ctx;
+const canvasElement = /** @type {HTMLCanvasElement} */ (canvas);
+
+function resize() { canvasElement.width = innerWidth; canvasElement.height = innerHeight; }
 resize();
 addEventListener('resize', resize);
 
 // Mirror x so movement feels natural, like a mirror
-const toScreen = (p) => ({ x: (1 - p.x) * canvas.width, y: p.y * canvas.height });
+/**
+ * @param {{ x: number, y: number }} p
+ */
+const toScreen = (p) => ({
+  x: (1 - p.x) * canvasElement.width,
+  y: p.y * canvasElement.height
+});
 
+/**
+ * @param {Landmark[][]} hands
+ */
 function draw(hands) {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = ctx.fillStyle = '#00e5ff';
-  ctx.shadowColor = '#00e5ff';
-  ctx.shadowBlur = 15;
-  ctx.lineWidth = 2;
+  context.clearRect(0, 0, canvasElement.width, canvasElement.height);
+  context.strokeStyle = context.fillStyle = '#00e5ff';
+  context.shadowColor = '#00e5ff';
+  context.shadowBlur = 15;
+  context.lineWidth = 2;
 
   for (const lm of hands) {
     for (const [a, b] of HAND_CONNECTIONS) {
       const p1 = toScreen(lm[a]), p2 = toScreen(lm[b]);
-      ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+      context.beginPath(); context.moveTo(p1.x, p1.y); context.lineTo(p2.x, p2.y); context.stroke();
     }
     for (const point of lm) {
       const p = toScreen(point);
-      ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
+      context.beginPath(); context.arc(p.x, p.y, 4, 0, Math.PI * 2); context.fill();
     }
   }
 }
 
-const panels = [...document.querySelectorAll('.panel')];
+/** @type {HTMLElement[]} */
+/** @type {HTMLElement[]} */
+const panels = /** @type {HTMLElement[]} */ ([...document.querySelectorAll('.panel')]);
+/** @type {HTMLElement | null} */
 let held = null;
 let offset = { x: 0, y: 0 };
-
+/**
+ * @param {Landmark[]} lm
+ */
 function handlePinch(lm) {
   const thumb = lm[4], index = lm[8];
   const pinching = Math.hypot(thumb.x - index.x, thumb.y - index.y) < 0.05;
@@ -41,7 +69,7 @@ function handlePinch(lm) {
     held = panels.find((p) => {
       const r = p.getBoundingClientRect();
       return pt.x > r.left && pt.x < r.right && pt.y > r.top && pt.y < r.bottom;
-    });
+    }) || null;
     if (held) {
       const r = held.getBoundingClientRect();
       offset = { x: pt.x - r.left, y: pt.y - r.top };
